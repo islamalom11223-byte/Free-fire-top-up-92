@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #06020e;
+  --color-void-2: #0a0518;
+  --color-panel: #140c2b;
+  --color-panel-2: #1b1138;
+  --color-edge: #3a1d6e;
+  --color-gold: #ffd500;
+  --color-gold-2: #ff9d00;
+  --color-violet: #7a25ff;
+  --color-violet-2: #a970ff;
+  --font-sans: "Hind Silhuri", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Hind Silhuri", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-void);
+  color: #ece8fb;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(255, 213, 0, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0518;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4b1d95, #7a25ff);
+  border-radius: 999px;
+}
+
+@utility text-gradient-gold {
+  background-image: linear-gradient(95deg, #ffe680 0%, #ffd500 45%, #ff9d00 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-violet {
+  background-image: linear-gradient(95deg, #d8c4ff 0%, #a970ff 55%, #7a25ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility panel {
+  background-image: linear-gradient(
+    160deg,
+    rgba(35, 19, 66, 0.92) 0%,
+    rgba(16, 8, 33, 0.95) 100%
+  );
+  border: 1px solid rgba(122, 37, 255, 0.32);
+  box-shadow:
+    0 24px 60px -30px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+@utility gold-btn {
+  background-image: linear-gradient(95deg, #ffe066 0%, #ffd500 50%, #ff9d00 100%);
+  color: #1a0b2b;
+  box-shadow: 0 12px 30px -12px rgba(255, 180, 0, 0.65);
+}
+
+@utility gold-btn-hover {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(6deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+.animate-pulse-glow {
+  animation: pulseGlow 7s ease-in-out infinite;
+}
+.animate-rise {
+  animation: riseIn 0.6s ease-out both;
+}
+.animate-marquee {
+  animation: marquee 26s linear infinite;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  animation: sheen 0.9s ease-out;
+}
+
+.select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23a970ff' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1.1rem;
+  padding-right: 2.75rem;
+}
+
+.select-chevron option {
+  background-color: #0a0518;
+  color: #ece8fb;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-pulse-glow,
+  .animate-rise,
+  .animate-marquee {
+    animation: none;
+  }
+}
